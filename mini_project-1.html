@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dynamic List</title>
+</head>
+
+<style>
+    body{
+        background-color: rgb(21, 21, 21);
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .column{
+        border: 1px solid white;
+        width: 25vw;
+        height: 50vh;
+        overflow: hidden;
+        background-color: white;
+        border-radius: 10px;
+
+    }
+
+    .todo{
+        background-color: rgb(84, 84, 235);
+    }
+
+    .working{
+        background-color: orange;
+    }
+
+    .done{
+        background-color: rgb(47, 119, 47);
+    }
+
+    .list-header{
+        text-align: center;
+        padding: 10px;
+        color: white;
+        font-size: large;
+    }
+
+    .list-container{
+        height: 100%;
+        overflow-y: auto;
+
+    }
+
+    .item{
+        padding: 7px;
+        box-shadow: 2px 2px 2px 2px rgb(160, 159, 159);
+        cursor: grab;
+    }
+
+</style>
+ 
+<body>
+    <!-- First Column -->
+    <div class="column">
+        <div class="list-header todo">
+            To Do
+        </div>
+        <div class="list-container">
+            <p class="item" draggable="true" id="item-1">#Item 1</p>
+            <p class="item" draggable="true" id="item-2">#Item 2</p>
+            <p class="item" draggable="true" id="item-3">#Item 3</p>
+            <p class="item" draggable="true" id="item-4">#Item 4</p>
+            <p class="item" draggable="true" id="item-5">#Item 5</p>
+            <p class="item" draggable="true" id="item-6">#Item 6</p>
+            <p class="item" draggable="true" id="item-6">#Item 6.1</p>
+
+        </div>
+    </div>
+
+    <!-- Second Column -->
+    <div class="column">
+        <div class="list-header working">
+            Working
+        </div>
+        <div class="list-container">
+            <p class="item" draggable="true" id="item-7">#Item 7</p>
+            <p class="item" draggable="true" id="item-8">#Item 8</p>
+            <p class="item" draggable="true" id="item-9">#Item 9</p>
+
+        </div>
+    </div>
+
+    <!-- Third Column -->
+    <div class="column">
+        <div class="list-header done">
+            Done
+        </div>
+        <div class="list-container">
+            <p class="item" draggable="true" id="item-10">#Item 10</p>
+            <p class="item" draggable="true" id="item-11">#Item 11</p>
+            <p class="item" draggable="true" id="item-12">#Item 12</p>
+        </div>
+    </div>
+    <script>
+        const item = document.querySelectorAll(".item")
+        const listContainer = document.querySelectorAll(".list-container")
+
+        draggerdElement = null
+// add event dragatart to all p tags
+        item.forEach((item)=>{
+           
+            item.addEventListener("dragstart",(e)=>{
+                draggerdElement= e.target
+            })
+    
+        })
+        // add event drophover and drop to all list container
+
+        listContainer.forEach((container)=>{
+            container.addEventListener("dragover",(e)=>{
+                e.preventDefault()
+            })
+            container.addEventListener("drop",(e)=>{
+                e.currentTarget.appendChild(draggerdElement)
+            })
+        })
+
+
+
+
+    </script>
+</body>
+
+</html>
